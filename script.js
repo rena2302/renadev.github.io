@@ -146,7 +146,7 @@ sections.forEach(section => {
 
 // Initialize EmailJS
 (function() {
-    emailjs.init("FABac-QiCgd1MPTV7"); // Thay YOUR_PUBLIC_KEY bằng Public Key của bạn
+    emailjs.init("FABac-QiCgd1MPTV7");
 })();
 
 // Contact form handling with EmailJS
@@ -164,26 +164,26 @@ if (contactForm) {
 
         // Simple validation
         if (!name || !email || !subject || !message) {
-            alert('Vui lòng điền đầy đủ thông tin!');
+            alert('Please fill in all fields.');
             return;
         }
 
         // Email validation
         const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
         if (!emailRegex.test(email)) {
-            alert('Vui lòng nhập email hợp lệ!');
+            alert('Please enter a valid email.');
             return;
         }
 
         // Show loading state
         const submitBtn = contactForm.querySelector('button[type="submit"]');
         const originalText = submitBtn.textContent;
-        submitBtn.textContent = 'Đang gửi...';
+        submitBtn.textContent = 'Sending...';
         submitBtn.disabled = true;
 
         // Get current time
         const now = new Date();
-        const timestamp = now.toLocaleString('vi-VN', {
+        const timestamp = now.toLocaleString('en-US', {
             year: 'numeric',
             month: '2-digit',
             day: '2-digit',
@@ -199,7 +199,7 @@ if (contactForm) {
             from_email: email,
             subject: subject,
             message: message,
-            to_email: 'khoivu2302@gmail.com', // Email của bạn
+            to_email: 'khoivu2302@gmail.com',
             time: timestamp
         };
 
@@ -207,11 +207,11 @@ if (contactForm) {
         emailjs.send('service_p9h7yz4', 'template_j87uc5z', templateParams)
             .then(function(response) {
                 console.log('SUCCESS!', response.status, response.text);
-                alert('Cảm ơn bạn đã liên hệ! Tôi sẽ phản hồi sớm nhất có thể.');
+                alert('Thanks for reaching out! I will get back to you soon.');
                 contactForm.reset();
             }, function(error) {
                 console.log('FAILED...', error);
-                alert('Có lỗi xảy ra khi gửi tin nhắn. Vui lòng thử lại sau.');
+                alert('Something went wrong while sending. Please try again later.');
             })
             .finally(function() {
                 // Reset button state
